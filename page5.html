@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Product Page</title>
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+body{background:#f5f7fa;}
+.breadcrumb{
+  background: #e0e0e0;  /* light grey */
+  padding: 8px 20px;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 15px;
+  border-radius: 6px;
+}
+
+
+/* MAIN TOP GRID */
+.containerMain{
+display:grid;
+grid-template-columns: 380px 520px 320px;
+margin:20px;
+gap:25px;
+}
+
+/* LEFT IMAGE */
+.bigImg{
+width:100%;
+height:450px;
+border-radius:6px;
+background:#ddd;
+object-fit:cover;
+}
+
+.thumbRow{
+display:flex;
+gap:7px;
+margin-top:8px;
+}
+
+.thumbRow img{
+width:60px;height:60px;border-radius:6px;background:#ccc;
+}
+
+/* PRODUCT MID */
+.productTitle{font-size:22px;font-weight:bold;margin-bottom:6px;}
+.stock{color:green;font-size:13px;margin-bottom:10px;}
+
+.priceBox{
+display:flex;
+gap:15px;
+margin-bottom:14px;
+}
+
+.priceBox div{
+width:120px;
+padding:12px;
+border-radius:6px;
+background:#fff5ef;
+border:1px solid #efd2c0;
+font-size:13px;text-align:center;
+}
+
+.productInfo{
+font-size:14px;
+border-collapse:collapse;
+}
+
+.productInfo td{padding: 10px 6px;color:#444;}
+
+/* SUPPLIER RIGHT PANEL */
+.supplier{
+background:white;
+border-radius:6px;
+padding:18px;
+border:1px solid #dcdcdc;
+}
+
+.dp{
+width:55px;height:55px;border-radius:50%;
+background:#b9e9e9;color:rgb(22, 105, 40);
+display:flex;align-items:center;justify-content:center;
+font-size:25px;margin-bottom:15px;
+}
+
+.supplierTitle{font-size:16px;font-weight:bold;}
+.supplierSmall{font-size:13px;margin:4px 0;color:#444;}
+.flag{font-size:13px;margin:8px 0;color:#444;}
+.verify{
+margin-top:5px;
+font-size:13px;
+color:rgb(81, 83, 81);
+font-weight:bold;
+}
+.heartBox{
+margin-top:12px;
+display:flex;
+align-items:center;
+gap:8px;
+cursor:pointer;
+}
+.heart{
+font-size:22px;
+color:#2458e7;
+}
+.save{
+margin-top:12px;
+font-size:13px;
+color:#1a73e8;
+cursor:pointer;
+}
+.rightButtons button{
+width:100%;
+padding:9px 0;
+margin-top:10px;
+border-radius:6px;
+border:0;
+font-size:14px;
+cursor:pointer;
+}
+.send{background:#1a73e8;color:white;}
+.profile{background:#eee;}
+
+/* SECTION GRID FOR TABS + SIDEBAR */
+.section{
+background:white;
+margin:20px;
+border-radius:6px;
+padding:20px;
+display:grid;
+grid-template-columns: 70% 30%;
+gap:25px;
+}
+
+/* TABS */
+.tabs{
+display:flex;
+gap:25px;
+margin-bottom:12px;
+}
+
+.tabs div{
+font-size:14px;
+cursor:pointer;
+color:#888;
+padding-bottom:4px;
+}
+
+.tabs .active{
+color:#1a73e8;
+border-bottom:2px solid #1a73e8;
+}
+
+.tabContent{
+font-size:14px;
+line-height:22px;
+color:#444;
+padding-right:12px;
+height:400px;
+overflow:auto;
+}
+
+/* SIDEBAR RIGHT */
+.sidebarTitle{
+font-size:17px;
+font-weight:bold;
+margin-bottom:12px;
+}
+
+.youBox{
+display:flex;
+align-items:flex-start;
+gap:8px;
+margin-bottom:5px;
+cursor:pointer;
+
+
+}
+
+.youBox img{
+width:65px;
+height:65px;
+border-radius:6px;
+background:#f1f1f1;
+border:1px solid #ddd;
+}
+.youBox div {
+    flex: 1;                  
+}
+
+.youInfo {
+    font-size: 12px;
+    color: #555;
+    margin-top: 2px;        
+}
+/* RELATED PRODUCTS */
+.relatedSection {
+margin: 20px; 
+}
+
+.relatedContainer {
+display: flex;
+flex-wrap: wrap;
+gap: 60px;
+justify-content: flex-start;
+}
+
+.relCard {
+width: 150px;
+background: white;
+padding: 10px;
+border-radius: 6px;
+text-align: center;
+border: 1px solid #ddd;
+font-size: 13px;
+}
+
+.relCard img {
+width: 100%;
+height: 120px;
+object-fit: cover;
+border-radius: 6px;
+background: #ddd;
+}
+
+.discountSection {
+background: #007bff; 
+color: white;
+text-align: center;  
+padding: 25px 20px;
+border-radius: 6px;
+margin: 20px;
+display: flex;
+font-size: 18px;
+justify-content: space-between;
+}
+
+.discountSection button {
+margin-top: 15px;  
+padding: 12px 22px;
+border-radius: 6px;
+border: none;
+background: rgb(241, 163, 6);
+color: #f7f4f1;
+font-size: 16px;
+cursor: pointer;
+
+}
+
+
+</style>
+</head>
+
+<body>
+<div class="breadcrumb">
+  Home &gt; Clothing &gt; Men's Wear &gt; Summer Clothing
+</div>
+<!-- MAIN TOP -->
+<div class="containerMain">
+
+<!-- LEFT IMAGE -->
+<div>
+    <img class="bigImg" src="/public/images/t shirt.jpeg">
+    <div class="thumbRow">
+        <img src="/public/images/t shirt.jpeg" class="thumb">
+        <img src="/public/images/t shirt.jpeg" class="thumb">
+        <img src="/public/images/t shirt.jpeg" class="thumb">
+        <img src="/public/images/t shirt.jpeg" class="thumb">
+        <img src="/public/images/t shirt.jpeg" class="thumb">
+    </div>
+</div>
+
+<!-- MID -->
+<div>
+<h2 class="productTitle">Mens Long Sleeve T-shirt Cotton Slim</h2>
+<div class="stock">✔ In Stock</div>
+<div class="priceBox">
+<div>$98.00<br>50 - 199 pc</div>
+<div>$90.00<br>200 - 700 pc</div>
+<div>$78.00<br>700+ pc</div>
+</div>
+<table class="productInfo">
+<tr><td>Price:</td><td>Negotiable</td></tr>
+<tr><td>Type:</td><td>Classic Shirt</td></tr>
+<tr><td>Fabric:</td><td>Premium cotton</td></tr>
+<tr><td>Design:</td><td>Modern Fit</td></tr>
+<tr><td>Customization:</td><td>Logo print possible</td></tr>
+<tr><td>Warranty:</td><td>2 years</td></tr>
+</table>
+</div>
+
+<!-- SUPPLIER -->
+<div class="supplier">
+<div class="dp">R</div>
+<div class="supplierTitle">Supplier</div>
+<div class="supplierSmall">
+<img src="https://countryflags.com/wp-content/uploads/germany-flag-png-large.png" width="22" style="vertical-align:middle;margin-right:4px;">
+Germany, Berlin
+</div>
+<div class="flag">Language: German, English</div>
+<div class="verify">✓ Verified Supplier</div>
+<div class="verify">✓ Worldwide Shipping</div>
+<div class="rightButtons">
+<button class="send">Send Inquiry</button>
+<button class="profile">Seller Profile</button>
+</div>
+<div class="heartBox">
+<span class="heart">♡</span>
+<span class="save">Save For Later</span>
+</div>
+</div>
+
+</div> <!-- end containerMain -->
+
+<!-- TABS + YOU MAY LIKE SECTION -->
+<div class="section">
+
+<!-- LEFT COLUMN: Tabs / Description -->
+<div>
+    <div class="tabs">
+        <div class="active" onclick="showTab('desc')">Description</div>
+        <div onclick="showTab('rev')">Reviews</div>
+        <div onclick="showTab('ship')">Shipping</div>
+        <div onclick="showTab('seller')">About Seller</div>
+    </div>
+
+    <div class="tabContent" id="desc">
+        <h3>Product Full Description</h3><br>
+        This premium men’s slim-fit shirt is designed from organic cotton to ensure all-day comfort and breathability.  
+        The fabric controls sweat and heat, making it ideal for summer and daily wear.  
+        Its modern cut enhances shoulder structure and gives a clean, fitted appearance.  
+        Color stability technology prevents fading even after multiple washes.  
+        The shirt feels soft on skin and does not stretch or lose shape over time.  
+        Perfect for casual outings, office wear, or sports styling.  
+        Available in multiple sizes and customizable printing options.<br><br>
+
+        <table style="width:100%; font-size:14px; border-collapse:collapse;">
+        <tr><td style="padding:8px 0; color:#333;">Model:</td><td style="padding:8px 0;">489992 – 2025 Updated Cotton Series</td></tr>
+        <tr><td style="padding:8px 0; color:#333;">Style:</td><td style="padding:8px 0;">Slim Fit / Long Sleeve</td></tr>
+        <tr><td style="padding:8px 0; color:#333;">Material:</td><td style="padding:8px 0;">100% Organic Cotton</td></tr>
+        <tr><td style="padding:8px 0; color:#333;">Fabric Thickness:</td><td style="padding:8px 0;">Lightweight Breathable</td></tr>
+        <tr><td style="padding:8px 0; color:#333;">Printing Method:</td><td style="padding:8px 0;">Screen + DTG Custom Logo</td></tr>
+        <tr><td style="padding:8px 0; color:#333;">Origin:</td><td style="padding:8px 0;">Manufactured in Germany</td></tr>
+        </table>
+
+        <br><br>
+        ✔ Anti-Sweat & Heat Resistant Fabric  
+        <br><br>
+        ✔ Wash Safe – No Color Fade Guarantee  
+        <br><br>
+        ✔ Soft Breathable Cotton for Daily Comfort  
+        <br><br>
+        ✔ Custom Size & Logo Branding Available  
+        <br><br>
+        ✔ Premium Stitching – 2 Year Fabric Warranty  
+    </div>
+
+    <div class="tabContent" id="rev" style="display:none;">
+        <h3>Customer Reviews</h3>
+        <br>
+        ⭐ ⭐ ⭐ ⭐ ⭐ – Excellent quality!  
+        <br><br>
+        ⭐ ⭐ ⭐ ⭐ – Good fitting...  
+        <br><br>
+        ⭐ ⭐ ⭐ – Fabric soft, shipping slow.  
+    </div>
+
+    <div class="tabContent" id="ship" style="display:none;">
+        <h3>Shipping Information</h3>
+        <br>
+        Country dispatch: Germany  
+        <br>
+        Delivery time: 7-21 days  
+        <br>
+        Packaging: Premium waterproof packing  
+        <br><br>
+        Tracked shipping available  
+    </div>
+
+    <div class="tabContent" id="seller" style="display:none;">
+        <h3>About Seller</h3>
+        <br>
+        Trader since 2010  
+        <br>
+        Deals in apparel worldwide  
+        <br>
+        Active response rate: 98%  
+        <br>
+        Rating: 4.7/5  
+    </div>
+</div>
+
+<!-- RIGHT COLUMN: You May Like -->
+<div>
+    <div class="sidebarTitle">You may like</div>
+
+    <div class="youBox">
+        <img src="/public/images/bag.jpeg" alt="">
+        <div>Bag Set<div class="youInfo">Price: $45  | Orders: 120</div></div>
+    </div>
+    <div class="youBox">
+        <img src="/public/images/lamp.jpg" alt="">
+        <div>Lamp <div class="youInfo">Price: $45  | Orders: 120</div></div>
+    </div>
+    <div class="youBox">
+        <img src="/public/images/watch.jpg" alt="">
+        <div>Apple Watch Gray<div class="youInfo">Price: $250 | Orders: 60</div></div>
+    </div>
+    <div class="youBox">
+        <img src="/public/images/sofa.jpg" alt="">
+        <div>Long sofa Premium<div class="youInfo">Price: $499 | Orders: 20</div></div>
+            </div>
+    
+    <div class="youBox">
+        <img src="/public/images/t shirt.jpeg" alt="">
+        <div>Men shirt Zip Style<div class="youInfo">Price: $80 |Orders: 90</div></div>
+    </div>
+</div>
+
+</div> 
+
+<!-- RELATED PRODUCTS -->
+<div class="relatedSection">
+  <div class="relatedTitle"><h2>Related Products</h2></div>
+  <div class="relatedContainer">
+    <div class="relCard"><img src="/public/images/t shirt.jpeg" alt="Shirt"><p>Shirt</p><p class="relName">Classic T-Shirt</p>
+  <p class="relInfo">Price: $78 | Rating: ⭐⭐⭐⭐</p></div>
+    <div class="relCard"><img src="/public/images/jacket.jpg" alt="Jacket"><p>Jacket</p><p class="relName">Leather Jacket</p>
+      <p class="relInfo">Price: $150 | Rating: ⭐⭐⭐⭐⭐</p></div>
+    <div class="relCard"><img src="/public/images/headphone.jpg" alt="Headphone"><p>Headphone</p><p class="relName">Wireless Headphone</p>
+      <p class="relInfo">Price: $45 | Rating: ⭐⭐⭐⭐</p></div>
+    <div class="relCard"><img src="/public/images/shorts.jpeg" alt="Shorts"><p>Shorts</p><p class="relName">Men's Sports Shorts</p>
+      <p class="relInfo">Price: $25 | Rating: ⭐⭐⭐⭐</p></div>
+    <div class="relCard"><img src="/public/images/mug.jpg" alt="Jug"><p>Mug</p><p class="relName">Coffee Mug</p>
+      <p class="relInfo">Price: $12 | Rating: ⭐⭐⭐⭐</p></div>
+    <div class="relCard"><img src="/public/images/wallet.jpeg" alt="Wallet"><p>Wallet</p><p class="relName">Leather Wallet</p>
+      <p class="relInfo">Price: $30 | Rating: ⭐⭐⭐⭐</p></div>
+  </div>
+</div>
+
+<!-- DISCOUNT SECTION -->
+<div class="discountSection">
+  <p>Super discount on more than 100 USD</p>
+  <button>Shop now</button>
+</div>
+
+
+<script>
+function showTab(x){
+document.getElementById("desc").style.display="none";
+document.getElementById("rev").style.display="none";
+document.getElementById("ship").style.display="none";
+document.getElementById("seller").style.display="none";
+document.getElementById(x).style.display="block";
+
+let t=document.querySelectorAll(".tabs div");
+t.forEach(a=> a.classList.remove("active"));
+event.target.classList.add("active");
+}
+</script>
+
+</body>
+</html>
