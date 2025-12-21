@@ -422,7 +422,7 @@ main {
 
 .deals{
   background:#ffffff;
-  background-image:url("/public/images/coundown.png"); 
+  background-image:url("public/images/coundown.png"); 
   background-repeat:no-repeat;
   background-position: right bottom;
   background-size: 100px;
@@ -430,14 +430,14 @@ main {
 }
 
 .home{
-  background:url("/public/images/tree\ background.jpg");
+  background:url("public/images/tree\ background.jpg");
   background-size:cover;
   background-position:center;
   color:#0e0d0d;
   background-size: cover;
 }
 .electronics{
-  background:url("/public/images/pink.jpg");
+  background:url("public/images/pink.jpg");
   background-size:cover;
   background-position:center;
   color:#0f0f0f;
@@ -507,7 +507,7 @@ main {
     display: grid; 
   }
 .rfq-banner {
-  background: url("/public/images/blue.jpg") no-repeat center center;
+  background: url("public/images/blue.jpg") no-repeat center center;
   background-size: cover;
   position: relative;
   padding: 60px 20px;
