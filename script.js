@@ -95,3 +95,18 @@ document.addEventListener('DOMContentLoaded', function(){
         });
     }
 });
+const cartCount = document.getElementById("cartCount");
+
+document.querySelectorAll(".saved-card button").forEach(btn => {
+    btn.addEventListener("click", function () {
+        
+        // Increase number
+        cartCount.innerText = Number(cartCount.innerText) + 1;
+        
+        // item remove ho saved list se (optional)
+        this.parentElement.remove();
+    });
+});
+document.querySelector(".btn-blue").addEventListener("click", function() {
+    window.location.href = "index.html";
+});
