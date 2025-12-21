@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mobile accessory shop</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f7f7f7;
+}
+/* MAIN WRAPPER */
+.wrapper{
+    display:flex;
+    padding:20px;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 260px;
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; 
+    min-height: 100vh;
+}
+.sidebar h3{
+    font-size:16px;
+    margin:20px 0 10px 0;
+}
+.seeall{
+    float:right;
+    font-size:12px;
+    color:#039be5;
+    cursor:pointer;
+}
+.sidebar label{
+    display:block;
+    font-size:14px;
+    margin-bottom:5px;
+    cursor:pointer;
+}
+.price-box{
+    display:flex;
+    gap:8px;
+    margin-top:10px;
+}
+.sidebar h3, 
+.sidebar label, 
+.price-box, 
+.radio-group {
+    margin-bottom: 8px; 
+}
+.price-box input{
+    width:60px;
+    padding:5px;
+}
+.apply-btn{
+    margin-top:10px;
+    padding:6px 10px;
+    border:none;
+    background:black;
+    color:white;
+    cursor:pointer;
+    border-radius:4px;
+}
+.radio-group input{
+ margin-right:5px;
+}
+.star{
+    color:orange;
+    font-size:16px;
+    margin-right:2px;
+}
+
+/* RIGHT SIDE */
+.right-side{
+    flex:1;
+    margin-left:20px;
+   
+}
+.topbar{
+    background:white;
+    border-radius:10px;
+    padding:15px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+.titlebox{
+    font-size:18px;
+    font-weight:bold;
+}
+.top-options{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+.top-options label{
+    cursor:pointer;
+}
+
+/* VIEW TOGGLE ICONS */
+.view-toggle{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+.view-toggle span{
+    cursor:pointer;
+    font-size:18px;
+    padding:8px 12px;
+    background:#f0f0f0;
+    border-radius:6px;
+    color:black;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.view-toggle span.active{
+    background:black;
+    color:white;
+}
+
+/* PRODUCTS */
+.products-area{
+    margin-top:20px;
+    display:flex;
+    flex: 1;
+    gap:15px;
+    flex-direction: column;
+    
+}
+.product-card{
+    background:white;
+    border-radius:10px;
+    padding:20px;
+    display:flex;
+    align-items:center;     
+    gap:20px;                
+    text-align:center;
+    align-items: flex-start;
+}
+.product-card img{
+    width:120px;
+   
+    object-fit: cover;
+    border-radius:8px;
+    flex-shrink:0;   
+          
+}
+.product-card h2{
+    font-size:16px;
+    font-weight:bold;
+    margin:0 ;
+}
+.product-card .product-info{
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;  
+    align-items:center;          
+    gap:4px;
+}
+.product-card .price{
+    font-size:16px;
+    font-weight:bold;
+    margin:2px 0;
+}
+
+.product-card .rating-order-ship{
+    font-size:13px;
+    margin:  0;
+    color: #555;
+}
+
+.product-card p.description{
+    font-size:13px;
+    margin: 0;
+    color:#333;
+}
+
+.product-card .view-details{
+    color:#039be5;
+    cursor:pointer;
+    font-weight:bold;
+    text-decoration:underline;
+    font-size:13px;
+    margin-top: 2px;
+}
+
+.strike{
+    text-decoration:line-through;
+    color:gray;
+    font-size:14px;
+}
+.ship{
+    color:green;
+    margin-top:4px;
+}
+.heart{ position:absolute; top:10px; right:15px; font-size:20px; cursor:pointer; color:#888; }
+.heart:hover{ color:red; }
+
+.back-btn{
+    padding:8px 14px;
+    background:black;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+.details-page{
+    margin-top:20px;
+    background:white;
+    padding:40px;
+    border-radius:12px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align: center;
+}
+.details-page img{
+    width:280px;
+    margin:15px 0;
+    border-radius:10px;
+}
+.details-page .price{
+    font-size:24px;
+    font-weight:bold;
+}
+.details-page .rating{
+    font-size:20px;
+}
+</style>
+</head>
+<body>
+<div id="header"></div>
+<div class="container">
+<div class="wrapper">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h3>Category <span class="seeall">See all ▼</span></h3>
+    <div class="more-options" style="display:none;">
+        <label><input type="checkbox"> Option 1</label>
+        <label><input type="checkbox"> Option 2</label>
+    </div>
+    <label><input type="checkbox"> Mobile Phones</label>
+    <label><input type="checkbox"> Tablets</label>
+    <label><input type="checkbox"> Headphones</label>
+    <label><input type="checkbox"> Smartwatch</label>
+
+    <h3>Brands <span class="seeall">See all ▼</span></h3>
+    <div class="more-options" style="display:none;">
+        <label><input type="checkbox"> Brand 1</label>
+        <label><input type="checkbox"> Brand 2</label>
+    </div>
+    <label><input type="checkbox"> Samsung</label>
+    <label><input type="checkbox"> Apple</label>
+    <label><input type="checkbox"> Huawei</label>
+    <label><input type="checkbox"> Oppo</label>
+    <label><input type="checkbox"> Lenovo</label>
+
+    <h3>Features <span class="seeall">See all ▼</span></h3>
+    <div class="more-options" style="display:none;">
+        <label><input type="checkbox"> Metallic</label>
+        <label><input type="checkbox"> Plastic cover</label>
+        <label><input type="checkbox"> 8GB RAM</label>
+        <label><input type="checkbox"> Large battery</label>
+        <label><input type="checkbox"> Super power</label>
+    </div>
+
+    <h3>Price Range</h3>
+    <div class="price-box">
+        <input type="text" placeholder="Min">
+        <input type="text" placeholder="Max">
+    </div>
+    <button class="apply-btn">Apply</button>
+
+    <h3>Condition</h3>
+    <div class="radio-group">
+        <label><input type="radio" name="con"> Any</label>
+        <label><input type="radio" name="con"> New</label>
+        <label><input type="radio" name="con"> Refurbished</label>
+        <label><input type="radio" name="con"> Old items</label>
+    </div>
+
+    <h3>Ratings</h3>
+    <label><input type="checkbox"><span class="star">★ ★ ★ ★ ★</span></label>
+    <label><input type="checkbox"><span class="star">★ ★ ★ ★ ☆</span></label>
+    <label><input type="checkbox"><span class="star">★ ★ ★ ☆ ☆</span></label>
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="right-side">
+    <div class="topbar">
+        <div class="titlebox">12,911 items in Mobile accessory</div>
+        <div class="top-options">
+            <label><input type="checkbox"> Verified only</label>
+            <label>Featured</label>
+            <div class="view-toggle">
+                <span id="grid-view" class="active"><i class="fa-solid fa-border-all"></i></span>
+                <span id="list-view"><i class="fa-solid fa-list"></i></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-card">
+    <img src="public/images/tab.jpg" alt="GoPro HERO6 4K Camera - Black">
+    <h2>GoPro HERO6 4K Camera - Black</h2>
+    <p class="price">$998.00</p>
+    <p class="rating-order-ship">★★★★☆ (154 orders) • Free Shipping</p>
+    <p class="description">4K Ultra HD, waterproof, compact action camera for adventure enthusiasts.</p>
+    <span class="view-details" onclick="openDetails('GoPro HERO6 4K Camera - Black')">View Details</span>
+</div>
+
+<div class="product-card">
+    <img src="public/images/camera.jpg" alt="Canon EOS 2000 Camera">
+    <h2>Canon EOS 2000 Camera - DSLR</h2>
+    <p class="price">$998.00 <span class="strike">$1128</span></p>
+    <p class="rating-order-ship">★★★★★ (154 orders) • Free Shipping</p>
+    <p class="description">10x zoom, 4K video recording, perfect for professional photography.</p>
+    <span class="view-details" onclick="openDetails('Canon EOS 2000 Camera')">View Details</span>
+</div>
+<div class="product-card">
+        <img src="public/images/laptop.jpg" alt="Laptop 15 inch - Core i7, SSD storage">
+        <h2>Laptop 15 inch - Core i7, SSD storage</h2>
+        <p class="price">$998.00</p>
+        <p class="rating-order-ship">★★★★☆ (154 orders) • Free Shipping</p>
+        <p class="description">Powerful laptop with Intel Core i7 processor and fast SSD storage for smooth performance.</p>
+        <span class="view-details" onclick="openDetails('Laptop 15 inch - Core i7, SSD storage')">View Details</span>
+    </div>
+
+    <!-- Wireless Headphones Product -->
+    <div class="product-card">
+        <img src="public/images/headphone.jpg" alt="Wireless Headphones - Noise cancellation">
+        <h2>Wireless Headphones - Noise cancellation</h2>
+        <p class="price">$998.00</p>
+        <p class="rating-order-ship">★★★★★ (154 orders) • Free Shipping</p>
+        <p class="description">Experience crystal clear sound with active noise cancellation for uninterrupted music.</p>
+        <span class="view-details" onclick="openDetails('Wireless Headphones - Noise cancellation')">View Details</span>
+    </div>
+<div class="product-card">
+    <img src="public/images/watch.jpg" alt="Smartwatch Series 6">
+    <h2>Smartwatch Series 6 - Black</h2>
+    <p class="price">$998.00</p>
+    <p class="rating-order-ship">★★★☆☆ (154 orders) • Free Shipping</p>
+    <p class="description">Heart rate tracking, waterproof, long battery life, ideal for fitness.</p>
+    <span class="view-details" onclick="openDetails('Smartwatch Series 6')">View Details</span>
+</div>
+
+
+    </div>
+</div>
+</div>
+
+<!-- DETAILS PAGE -->
+<div class="details-page" id="details-page"></div>
+
+<script>// ===== Load external header/footer =====
+fetch('header.html')
+  .then(res => res.text())
+  .then(data => { document.getElementById('header').innerHTML = data; });
+
+fetch('footer.html')
+  .then(res => res.text())
+  .then(data => { document.getElementById('footer').innerHTML = data; });
+// VIEW TOGGLE
+const gridBtn = document.getElementById("grid-view");
+const listBtn = document.getElementById("list-view");
+const productsArea = document.getElementById("products");
+
+gridBtn.onclick = () => {
+    productsArea.style.display = "grid";
+    gridBtn.classList.add("active");
+    listBtn.classList.remove("active");
+};
+listBtn.onclick = () => {
+    productsArea.style.display = "block";
+    gridBtn.classList.remove("active");
+    listBtn.classList.add("active");
+};
+
+// ===== SEE ALL BUTTON =====
+document.querySelectorAll('.sidebar h3 .seeall').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const section = btn.closest('h3'); 
+    const moreOptions = section.nextElementSibling;
+    if (moreOptions.style.display === 'none' || moreOptions.style.display === '') {
+      moreOptions.style.display = 'block';
+      btn.textContent = 'Hide ▲';
+    } else {
+      moreOptions.style.display = 'none';
+      btn.textContent = 'See all ▼';
+    }
+  });
+});
+
+// ===== APPLY BUTTON =====
+function revealAllHiddenOptions() {
+  document.querySelectorAll('.sidebar .more-options').forEach(mo => {
+    mo.style.display = 'block';
+    const seeAllBtn = mo.previousElementSibling.querySelector('.seeall');
+    if (seeAllBtn) seeAllBtn.textContent = 'Hide ▲';
+  });
+}
+
+document.querySelector('.apply-btn').addEventListener('click', () => {
+  revealAllHiddenOptions();
+
+  const min = parseFloat(document.querySelector('.price-box input:nth-child(1)').value) || 0;
+  const max = parseFloat(document.querySelector('.price-box input:nth-child(2)').value) || Infinity;
+
+  document.querySelectorAll('.product-card').forEach(card => {
+    const priceText = card.querySelector('.price').textContent.replace(/[^0-9.]/g, '');
+    const price = parseFloat(priceText);
+    
+    card.style.display = (price >= min && price <= max) ? 'flex' : 'none';
+  });
+});
+
+// ===== CHECKBOX / RADIO CLICK =====
+document.querySelectorAll('.sidebar input[type="checkbox"], .sidebar input[type="radio"]').forEach(input => {
+  input.addEventListener('click', () => {
+    const parentSection = input.closest('.sidebar h3')?.nextElementSibling;
+    if (parentSection && parentSection.classList.contains('more-options')) {
+      parentSection.style.display = 'block';
+      const seeAllBtn = input.closest('.sidebar h3')?.querySelector('.seeall');
+      if (seeAllBtn) seeAllBtn.textContent = 'Hide ▲';
+    }
+  });
+});
+
+// ===== DETAILS PAGE =====
+function openDetails(name){
+    const cards = document.querySelectorAll(".product-card");
+    let product;
+    cards.forEach(card => {
+        if(card.querySelector("h2").textContent === name){
+            product = card;
+        }
+    });
+    document.getElementById("products").style.display = "none";
+    const details = document.getElementById("details-page");
+    details.style.display = "flex";
+    details.innerHTML = `
+        <button class="back-btn" onclick="goBack()">Back</button>
+        <h1>${product.querySelector("h2").textContent}</h1>
+        <div class="rating">${product.querySelector(".rating").innerHTML}</div>
+        <div class="price">${product.querySelector(".price").innerHTML}</div>
+        <img src="${product.querySelector("img").src}">
+        <p>${product.querySelector("p:nth-of-type(3)").textContent}</p>
+    `;
+}
+function goBack(){
+    document.getElementById("details-page").style.display = "none";
+    document.getElementById("products").style.display = "flex";
+}
+
+</script>
+<script src="script.js"></script>
+<div id="footer"></div>
+</body>
+</html>

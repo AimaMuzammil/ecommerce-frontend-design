@@ -422,7 +422,7 @@ main {
 
 .deals{
   background:#ffffff;
-  background-image:url("public/images/coundown.png"); 
+  
   background-repeat:no-repeat;
   background-position: right bottom;
   background-size: 100px;
